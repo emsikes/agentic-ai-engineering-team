@@ -164,4 +164,4 @@ Principal Architect • AI & Data Engineering Enthusiast
 
 ## ⭐ Acknowledgments
 
-Built with ❤️ using [CrewAI](https://www.crewai.com/) — enabling collaborative agentic intelligence for autonomous software teams.
+Built with [CrewAI](https://www.crewai.com/) — enabling collaborative agentic intelligence for autonomous software teams.
