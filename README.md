@@ -6,14 +6,16 @@
 [![GitHub Stars](https://img.shields.io/github/stars/emsikes/agentic-ai-engineering-team?style=social)](https://github.com/emsikes/agentic-ai-engineering-team/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/emsikes/agentic-ai-engineering-team?color=yellow)](https://github.com/emsikes/agentic-ai-engineering-team/commits/main)
 
-> A modular, multi-agent AI “engineering team” built with **CrewAI**, demonstrating autonomous task planning, delegation, and collaborative problem solving.
+> A modular, multi-agent AI “engineering team” built with **CrewAI**, demonstrating autonomous software design, implementation, testing, and UI generation.
 
 ---
 
 ## 🧭 Overview
 
-The **Agentic AI Engineering Team** is an experimental research project exploring how autonomous agents can coordinate like human software engineering teams.  
-Each agent has a defined **role**, **goal**, and **toolset**, allowing them to plan, build, test, and improve collaboratively.
+The **Agentic AI Engineering Team** is an experimental research project that simulates a real-world software engineering workflow — entirely executed by AI agents.
+
+Each agent has a clearly defined **role**, **goal**, and **responsibility**, mirroring the collaboration dynamics of an actual product team.  
+The system demonstrates how autonomous AI agents can coordinate to plan, design, implement, test, and demonstrate software features end-to-end.
 
 ---
 
@@ -23,10 +25,10 @@ Each agent has a defined **role**, **goal**, and **toolset**, allowing them to p
 |-------|-------------|
 | 🧩 **Orchestration Framework** | [CrewAI](https://www.crewai.com/) |
 | 💬 **LLM Backend** | OpenAI GPT / Claude / Local Models |
-| 🧠 **Agents** | Python-based Crew definitions using YAML & JSON config |
-| 🔧 **Environment** | `uv` package manager, `pyproject.toml` |
-| 🧰 **Tools** | Web Search, Planning, File I/O, Memory Context |
-| 📂 **Structure** | `src/engineering_team/` package with modular design |
+| 🧠 **Agents** | CrewAI YAML definitions & Python roles |
+| 🧰 **Tools** | Gradio, Pytest, Planning, File I/O, Memory Context |
+| ⚙️ **Environment** | `uv` package manager, `pyproject.toml` |
+| 📂 **Structure** | `src/engineering_team/` modular package design |
 
 ---
 
@@ -36,13 +38,13 @@ Each agent has a defined **role**, **goal**, and **toolset**, allowing them to p
 agentic-ai-engineering-team/
 ├── src/
 │   └── engineering_team/
-│       ├── agents/              # Individual role definitions
-│       ├── tasks/               # Task specs and orchestration logic
-│       ├── tools/               # Tool functions and interfaces
-│       ├── crew.py              # Crew setup and execution flow
+│       ├── agents/              # Agent definitions & behavior logic
+│       ├── tasks/               # Task orchestration definitions
+│       ├── tools/               # Supporting utilities and tool functions
+│       ├── crew.py              # Crew setup and workflow coordination
 │       └── __init__.py
-├── knowledge/                   # Contextual datasets or knowledge bases
-├── output/                      # Sample agent outputs
+├── knowledge/                   # Contextual or project-specific data
+├── output/                      # Sample agent outputs and run logs
 ├── pyproject.toml               # Build configuration
 ├── uv.lock                      # Dependency lockfile
 └── README.md
@@ -64,8 +66,6 @@ pip install -e .
 
 ### 2️⃣ Configure Environment
 
-Set up your API keys for LLM providers:
-
 ```bash
 export OPENAI_API_KEY="your_key_here"
 export ANTHROPIC_API_KEY="your_key_here"
@@ -77,41 +77,41 @@ export ANTHROPIC_API_KEY="your_key_here"
 python -m src.engineering_team.crew
 ```
 
-Agents will begin planning, assigning, and validating tasks autonomously.
+The agents will autonomously plan, design, code, test, and generate a functional demo UI.
 
 ---
 
-## 🧩 Example Agents
+## 🧩 Agent Roles
 
-| Agent | Description |
-|--------|--------------|
-| 🧠 **Planner** | Defines the overall development roadmap |
-| 👨‍💻 **Developer** | Generates implementation logic and pseudocode |
-| 🧪 **Tester** | Validates outputs, ensures correctness |
-| 🧾 **Reviewer** | Reviews and consolidates results |
-| 🗂 **Coordinator** | Oversees workflow and maintains memory context |
+| Agent | Role Description |
+|--------|------------------|
+| 🧠 **Engineering Lead** | Interprets high-level requirements and produces a **detailed backend design** for the system. Defines inputs, outputs, classes, and function-level specifications for implementation. |
+| 👨‍💻 **Backend Engineer** | Implements the **Python backend logic** following the Engineering Lead’s design. Focuses on correctness, readability, and modularity to achieve the intended behavior. |
+| 🧩 **Frontend Engineer** | Builds a **Gradio-based user interface** for the backend program. The UI should allow users to interact with the system and demonstrate its core functionality through a simple, clean layout. |
+| 🧪 **Test Engineer** | Writes **Python unit tests** using `pytest` to validate the backend implementation. Ensures functions meet design specs and outputs are consistent under different conditions. |
+
+Each agent contributes its outputs to a shared workspace, enabling the next stage of the development pipeline.
 
 ---
 
 ## 🔍 Example Output
 
 ```text
-[Planner] → Breaking task into modules
-[Developer] → Implementing module_1.py
-[Tester] → Unit test passed: module_1.py ✅
-[Reviewer] → Code quality 9.1/10. Suggest docstring updates.
+[Engineering Lead] → Designed backend class "TextSummarizer" with summarize() method
+[Backend Engineer] → Implemented class and verified logic in Python
+[Frontend Engineer] → Built Gradio UI with text input and summary output
+[Test Engineer] → Wrote pytest test_textsummarizer.py ✅
 ```
 
 ---
 
 ## 🧠 Concepts Demonstrated
 
-- **Multi-agent orchestration**
-- **Autonomous task decomposition**
-- **LLM-driven planning and reasoning**
-- **Reflection & memory chaining**
-- **CrewAI hierarchical workflows**
-- **Delegation and collaboration between agents**
+- Multi-agent orchestration via CrewAI  
+- End-to-end software lifecycle simulation  
+- Autonomous code generation and review  
+- Cross-agent communication and task dependency handling  
+- UI and testing automation through delegated roles  
 
 ---
 
@@ -121,28 +121,28 @@ Agents will begin planning, assigning, and validating tasks autonomously.
 pytest tests/
 ```
 
-Ensure logic consistency and validate agent workflows before production use.
+Run automated unit tests produced by the `Test Engineer` agent to verify correctness.
 
 ---
 
 ## 🛠️ Roadmap
 
-- [ ] Add Retrieval-Augmented Memory  
-- [ ] Integrate GitHub issue automation  
-- [ ] Add Crew Dashboard (Streamlit)  
-- [ ] Support local LLM inference via Ollama  
-- [ ] Extend with data engineering and analytics agents  
+- [ ] Add persistent memory and context tracking  
+- [ ] Integrate evaluation metrics for agent collaboration  
+- [ ] Expand agent roles (e.g., Data Engineer, QA Reviewer)  
+- [ ] Introduce feedback/reflection loops  
+- [ ] Add visualization dashboard (Streamlit or Gradio)  
 
 ---
 
 ## 🤝 Contributing
 
 Contributions welcome!  
-Fork the repo → create a branch → open a pull request with clear descriptions.
+Fork the repo → create a branch → open a pull request.
 
 ```bash
 git checkout -b feature/new-agent
-git commit -m "Add documentation specialist agent"
+git commit -m "Add new role: documentation specialist"
 git push origin feature/new-agent
 ```
 
